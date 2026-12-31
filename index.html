@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>Happy New Year, Dad ❤️</title>
+<style>
+:root{--bg:#080b14;--gold:#e7c98d;--cream:#f4efe5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden;opacity:0;transition:opacity .8s ease}
+body.ready{opacity:1}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 18%,#263047 0%,#111827 36%,#080b14 78%)}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#loader{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 50% 35%,#1d2940,#080b14 72%);display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;transition:opacity .7s ease,visibility .7s ease}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-inner{max-width:420px}
+.loader-mark{font-size:30px;color:var(--gold);margin-bottom:22px;animation:pulse 1.5s ease-in-out infinite}
+.loader-title{font:11px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.loader-copy{font:15px/1.8 Arial,sans-serif;color:#c9cbd2;margin-top:16px}
+.loader-track{height:2px;background:#30394a;margin:28px auto 0;max-width:230px;overflow:hidden}
+.loader-track:after{content:"";display:block;width:40%;height:100%;background:var(--gold);animation:load 1.2s ease-in-out infinite}
+#load-error{display:none;color:#e8b9a8;font:13px/1.7 Arial,sans-serif;margin-top:20px}
+#retry{display:none;margin:16px auto 0}
+.wrap{width:min(900px,92%);margin:auto}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 20px;position:relative}
+.hero-inner{max-width:760px;animation:rise 1.4s ease both}
+.eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);opacity:.9}
+h1{font-weight:400;font-size:clamp(48px,10vw,94px);line-height:.98;letter-spacing:-.045em;margin:26px 0 20px}
+h1 span{display:block;color:var(--gold);font-style:italic}
+.sub{font:clamp(15px,2.2vw,18px)/1.8 Arial,sans-serif;color:#d0d1d5;max-width:570px;margin:0 auto}
+.rule{width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:34px auto}
+.scroll{display:inline-flex;gap:12px;align-items:center;color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;margin-top:44px}
+.scroll i{display:block;width:25px;height:1px;background:var(--gold)}
+section{padding:100px 0}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);text-align:center}
+h2{font-size:clamp(34px,6vw,58px);font-weight:400;line-height:1.08;text-align:center;margin:18px auto 30px;max-width:700px}
+.lead{font-size:clamp(18px,2.8vw,22px);line-height:1.9;color:#e4dfd5;text-align:center;max-width:690px;margin:auto}
+.panel{margin:46px auto 0;max-width:720px;padding:clamp(26px,6vw,54px);border:1px solid rgba(231,201,141,.28);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 25px 90px rgba(0,0,0,.24);position:relative}
+.panel:before,.panel:after{content:"✦";position:absolute;color:var(--gold);font-size:13px;opacity:.8}
+.panel:before{top:17px;left:19px}.panel:after{bottom:17px;right:19px}
+.letter{font-size:clamp(17px,2.3vw,20px);line-height:2;color:#e8e2d7}
+.letter p{margin:0 0 20px}
+.signature{font-size:22px;color:var(--gold);font-style:italic;margin-top:30px}
+.memories{padding:86px 0 100px}
+.memories-intro{max-width:650px;margin:0 auto 38px;text-align:center}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:850px;margin:auto}
+.memory{position:relative;margin:0;overflow:hidden;border:1px solid rgba(231,201,141,.25);border-radius:13px;background:#151c2a;box-shadow:0 18px 50px rgba(0,0,0,.23)}
+.memory img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease;filter:saturate(.88)}
+.memory:hover img{transform:scale(1.035);filter:saturate(1.05)}
+.memory.portrait{aspect-ratio:4/5}
+.memory.landscape{aspect-ratio:5/4}
+.memory.family{grid-column:1/-1;aspect-ratio:16/9}
+.memory:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(5,8,14,.45));pointer-events:none}
+.memory figcaption{position:absolute;z-index:1;left:18px;bottom:15px;color:#f2e9d9;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px 12px #000}
+.promise{padding:90px 0;text-align:center}
+.promise blockquote{font-size:clamp(24px,4.5vw,39px);line-height:1.5;font-style:italic;max-width:760px;margin:28px auto;color:#f0e8da}
+.closing{min-height:75svh;display:flex;align-items:center;text-align:center;padding:90px 0}
+.closing h2{color:var(--gold)}
+.names{font:12px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e9e1d3;line-height:2.2}
+.heart{font-size:24px;color:#dcae8b;margin:22px 0}
+footer{text-align:center;padding:24px;color:#8d929d;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+button{border:1px solid rgba(231,201,141,.65);background:transparent;color:var(--gold);padding:15px 24px;font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:.25s}
+button:hover{background:var(--gold);color:#111827}
+.hidden-note{max-height:0;overflow:hidden;opacity:0;transition:max-height 1s ease,opacity 1s ease,margin 1s ease}
+.hidden-note.show{max-height:300px;opacity:1;margin-top:28px}
+.note{font-size:18px;line-height:1.8;color:#e8e2d7;max-width:620px;margin:0 auto}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{50%{opacity:.35;transform:scale(.9)}}
+@keyframes load{from{transform:translateX(-120%)}to{transform:translateX(350%)}}
+@media(max-width:560px){section{padding:76px 0}.gallery{gap:10px}.memory figcaption{left:11px;bottom:10px;font-size:9px;letter-spacing:.12em}.memories{padding:70px 0 80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-live="polite">
+  <div class="loader-inner">
+    <div class="loader-mark">✦</div>
+    <div class="loader-title">A little moment for Dad</div>
+    <p class="loader-copy" id="loader-copy">Getting the memories ready…</p>
+    <div class="loader-track"></div>
+    <p id="load-error">A photo couldn't be loaded. Please check your connection and try again.</p>
+    <button id="retry" type="button">Try loading again</button>
+  </div>
+</div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">A new year · A little message from home</div>
+    <h1>Happy New Year,<span>Dad.</span></h1>
+    <div class="rule"></div>
+    <p class="sub">Before the year begins, there’s something we really want you to know.</p>
+    <a class="scroll" href="#letter"><i></i> Read our message <i></i></a>
+  </div>
+</header>
+<main>
+<section id="letter">
+  <div class="wrap">
+    <div class="kicker">From our hearts</div>
+    <h2>We see everything you do.<br><em>Even the things you never say.</em></h2>
+    <p class="lead">Dad, we know how hard you work for us. And we probably don't say thank you as often as we should.</p>
+    <div class="panel"><div class="letter">
+      <p>Dad,</p>
+      <p>I just wanted to take a moment and tell you how grateful we are for you. Thank you for working so hard every single day and for always trying to give us the best you can. We know it isn't always easy, and we know there are days when you have a lot on your mind.</p>
+      <p>Sometimes we may not notice it in the moment, and sometimes we may not say it out loud, but we do see your efforts. We see the time, the energy, the sacrifices and all the little things you do for this family. None of it goes unnoticed, and we never want you to think that it does.</p>
+      <p>We are genuinely thankful for everything you have done for us till now. We wouldn't be where we are without you. More than anything, we hope you know that you are loved and appreciated — not just for what you do for us, but simply for being our dad.</p>
+      <p>And one thing we really want for you this year: please take care of yourself too. Don't let every little thing get to you. Try not to stress over everything, and don't lose your cool over things that aren't worth your peace. We know life can get frustrating, but you deserve to enjoy it as well. Take a breath, smile a little more, and give yourself some of the patience you give everyone else.</p>
+      <p>We don't expect you to be perfect. We just want you happy, healthy, peaceful and smiling. We want more good memories with you, more laughs, and more moments where you can just sit back and enjoy everything you've worked so hard for.</p>
+      <p>Thank you for being there, for keeping going even on difficult days, and for doing so much for all of us. We may not say it every day, but we are proud of you, we appreciate you, and we love you more than words can properly explain.</p>
+      <p>Here's to a new year with less stress, more happiness, good health and lots of reasons to smile. You deserve that, Dad. ❤️</p>
+      <p class="signature">Happy New Year. We love you.</p>
+    </div></div>
+  </div>
+</section>
+<section class="memories" id="memories">
+  <div class="wrap">
+    <div class="kicker">The moments that matter</div>
+    <h2>A few memories, <em>all our love.</em></h2>
+    <div class="memories-intro"><p class="lead">Different days, different places — one thing stays the same. We're lucky to have you.</p></div>
+    <div class="gallery">
+      <figure class="memory portrait"><img src="images/dad-1.webp" alt="Dad smiling during a night out" width="640" height="832"><figcaption>Little moments</figcaption></figure>
+      <figure class="memory portrait"><img src="images/dad-2.webp" alt="A portrait of Dad smiling" width="640" height="916"><figcaption>That familiar smile</figcaption></figure>
+      <figure class="memory landscape"><img src="images/dad-3.webp" alt="Dad enjoying time by the pool and beach" width="640" height="487"><figcaption>Time to enjoy life</figcaption></figure>
+      <figure class="memory landscape"><img src="images/dad-4.webp" alt="A sunny outdoor memory of Dad" width="640" height="456"><figcaption>More days like these</figcaption></figure>
+      <figure class="memory family"><img src="images/dad-5.webp" alt="A warm photo of Dad with Joshua" width="640" height="480"><figcaption>Always family</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="promise">
+  <div class="wrap">
+    <div class="kicker">A little reminder for the year ahead</div>
+    <blockquote>“You've spent so much time making sure we're okay. This year, we hope you make a little more time for yourself, too.”</blockquote>
+    <button id="reveal" type="button">One more thing, Dad</button>
+    <div class="hidden-note" id="note"><p class="note">No matter how busy life gets, please remember that you don't have to carry everything alone. We're your family, we're with you, and we want to see you happy. Always. ❤️</p></div>
+  </div>
+</section>
+<section class="closing">
+  <div class="wrap">
+    <div class="kicker">All our love</div>
+    <h2>Here's to you, Dad.</h2>
+    <p class="lead">May this year be kinder to you, lighter on your shoulders, and full of the happiness you deserve.</p>
+    <div class="heart">✦ &nbsp; ♥ &nbsp; ✦</div>
+    <div class="names">With all our love<br><strong>Joshua, Karen &amp; Mumma</strong></div>
+    <div class="rule"></div><p class="sub">Happy New Year ❤️</p>
+  </div>
+</section>
+</main>
+<footer>Made with love · For Dad · New Year</footer>
+<script>
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
+let w,h,dpr,stars=[];
+function resize(){dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(130,Math.floor(w*h/9000))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.25+.25,a:Math.random()*.55+.15,s:Math.random()*.006+.002}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.a+=Math.sin(Date.now()*p.s)*.0015;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(238,220,181,'+Math.max(.08,Math.min(.8,p.a))+')';ctx.fill()}requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('note').classList.add('show');document.getElementById('reveal').textContent='Always remember this ❤️';document.getElementById('reveal').disabled=true});
+const loader=document.getElementById('loader'),copy=document.getElementById('loader-copy'),error=document.getElementById('load-error'),retry=document.getElementById('retry');
+const photos=[...document.querySelectorAll('.gallery img')];
+async function loadMemories(){
+  error.style.display='none';retry.style.display='none';copy.textContent='Getting the memories ready…';
+  try{
+    await Promise.all(photos.map(img=>new Promise((resolve,reject)=>{
+      if(img.complete&&img.naturalWidth>0){resolve();return}
+      img.onload=()=>resolve();img.onerror=()=>reject(new Error('Photo failed')); 
+    })));
+    await Promise.all(photos.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()));
+    copy.textContent='All the memories are ready.';
+    document.body.classList.add('ready');
+    setTimeout(()=>loader.classList.add('done'),350);
+  }catch(e){
+    copy.textContent='We’re having trouble loading the photos.';
+    error.style.display='block';retry.style.display='inline-block';
+  }
+}
+retry.addEventListener('click',()=>{photos.forEach(img=>{const src=img.getAttribute('src');img.src='';img.src=src});loadMemories()});
+loadMemories();
+</script>
+</body>
+</html>
