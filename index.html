@@ -71,6 +71,23 @@ button:hover{background:var(--gold);color:#111827}
 @keyframes load{from{transform:translateX(-120%)}to{transform:translateX(350%)}}
 @media(max-width:560px){section{padding:76px 0}.gallery{gap:10px}.memory figcaption{left:11px;bottom:10px;font-size:9px;letter-spacing:.12em}.memories{padding:70px 0 80px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Soft photo atmosphere: family photos blend into the page instead of competing with the words. */
+.hero{isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,8,15,.82),rgba(7,10,18,.48) 48%,rgba(5,8,15,.82)),linear-gradient(0deg,#080b14 0%,rgba(8,11,20,.12) 45%,rgba(8,11,20,.4) 100%),url('dad-2.webp') center 38%/cover no-repeat;opacity:.78;transform:scale(1.025)}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:22%;z-index:-1;background:linear-gradient(transparent,#080b14);pointer-events:none}
+#letter,.memories,.promise,.closing{position:relative;isolation:isolate;overflow:hidden}
+#letter:before,.memories:before,.promise:before,.closing:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-position:center;background-size:cover;opacity:.2}
+#letter:before{background-image:linear-gradient(90deg,#080b14 0%,rgba(8,11,20,.78) 45%,#080b14 100%),linear-gradient(0deg,#080b14,rgba(8,11,20,.32),#080b14),url('dad-1.webp');background-position:center,center,center 42%}
+.memories:before{background-image:linear-gradient(0deg,#080b14 0%,rgba(8,11,20,.66) 45%,#080b14 100%),url('dad-3.webp');background-position:center,center 45%;opacity:.17}
+.promise:before{background-image:linear-gradient(90deg,rgba(8,11,20,.92),rgba(8,11,20,.66),rgba(8,11,20,.92)),linear-gradient(0deg,#080b14,transparent,#080b14),url('dad-4.webp');background-position:center,center,center 48%;opacity:.26}
+.closing:before{background-image:linear-gradient(90deg,rgba(8,11,20,.86),rgba(8,11,20,.55),rgba(8,11,20,.86)),linear-gradient(0deg,#080b14,rgba(8,11,20,.12),#080b14),url('dad-5.webp');background-position:center,center,center 45%;opacity:.36}
+#letter .wrap,.memories .wrap,.promise .wrap,.closing .wrap{position:relative;z-index:1}
+.panel{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:linear-gradient(145deg,rgba(21,27,40,.78),rgba(9,13,23,.72));border-color:rgba(231,201,141,.34)}
+.memory{border-color:rgba(231,201,141,.38);box-shadow:0 22px 65px rgba(0,0,0,.38)}
+.memory img{filter:saturate(.9) contrast(1.03)}
+@media(max-width:560px){.hero:before{background-position:center,center,58% center}#letter:before{opacity:.14}.promise:before{opacity:.18}.closing:before{opacity:.25}}
+
 </style>
 </head>
 <body>
