@@ -88,6 +88,72 @@ button:hover{background:var(--gold);color:#111827}
 .memory img{filter:saturate(.9) contrast(1.03)}
 @media(max-width:560px){.hero:before{background-position:center,center,58% center}#letter:before{opacity:.14}.promise:before{opacity:.18}.closing:before{opacity:.25}}
 
+
+/* A fuller, scattered family-photo treatment throughout the whole story */
+.hero:before{
+ background-image:
+  linear-gradient(90deg,rgba(5,8,15,.82),rgba(7,10,18,.46) 48%,rgba(5,8,15,.82)),
+  linear-gradient(0deg,#080b14 0%,rgba(8,11,20,.08) 48%,rgba(8,11,20,.38) 100%),
+  url('dad-2.webp'),url('dad-1.webp'),url('dad-5.webp');
+ background-size:cover,cover,cover,clamp(130px,22vw,290px) auto,clamp(120px,19vw,245px) auto;
+ background-position:center,center,center 38%,left 16% bottom 12%,right 12% top 14%;
+ background-repeat:no-repeat;
+}
+#letter:before{
+ background-image:
+  linear-gradient(90deg,#080b14 0%,rgba(8,11,20,.68) 45%,#080b14 100%),
+  linear-gradient(0deg,#080b14,rgba(8,11,20,.24),#080b14),
+  url('dad-1.webp'),url('dad-4.webp');
+ background-size:cover,cover,clamp(210px,34vw,430px) auto,clamp(150px,22vw,280px) auto;
+ background-position:center,center,left 3% center,right 2% bottom 12%;
+ background-repeat:no-repeat;
+ opacity:.3;
+}
+.memories:before{
+ background-image:
+  linear-gradient(0deg,#080b14 0%,rgba(8,11,20,.54) 45%,#080b14 100%),
+  url('dad-3.webp'),url('dad-2.webp'),url('dad-5.webp');
+ background-size:cover,cover,clamp(150px,23vw,280px) auto,clamp(180px,25vw,320px) auto;
+ background-position:center,center 45%,left 2% bottom 12%,right 2% top 16%;
+ background-repeat:no-repeat;
+ opacity:.23;
+}
+.promise:before{
+ background-image:
+  linear-gradient(90deg,rgba(8,11,20,.91),rgba(8,11,20,.57),rgba(8,11,20,.91)),
+  linear-gradient(0deg,#080b14,transparent,#080b14),
+  url('dad-4.webp'),url('dad-1.webp');
+ background-size:cover,cover,cover,clamp(130px,20vw,250px) auto;
+ background-position:center,center,center 48%,right 3% center;
+ background-repeat:no-repeat;
+ opacity:.3;
+}
+.closing:before{
+ background-image:
+  linear-gradient(90deg,rgba(8,11,20,.82),rgba(8,11,20,.43),rgba(8,11,20,.82)),
+  linear-gradient(0deg,#080b14,rgba(8,11,20,.06),#080b14),
+  url('dad-5.webp'),url('dad-2.webp'),url('dad-3.webp');
+ background-size:cover,cover,cover,clamp(140px,22vw,280px) auto,clamp(150px,23vw,290px) auto;
+ background-position:center,center,center 45%,left 2% top 16%,right 2% bottom 12%;
+ background-repeat:no-repeat;
+ opacity:.38;
+}
+.memory{transition:transform .45s ease,border-color .45s ease}
+.memory:nth-child(1){transform:rotate(-1.2deg)}
+.memory:nth-child(2){transform:rotate(1.1deg) translateY(13px)}
+.memory:nth-child(3){transform:rotate(.7deg)}
+.memory:nth-child(4){transform:rotate(-.8deg) translateY(9px)}
+.memory:nth-child(5){transform:rotate(.35deg)}
+.memory:hover{transform:translateY(-5px) rotate(0);border-color:rgba(231,201,141,.72)}
+@media(max-width:560px){
+ .hero:before{background-size:cover,cover,cover,34vw auto,30vw auto;background-position:center,center,58% center,left 2% bottom 8%,right 1% top 10%}
+ #letter:before{background-size:cover,cover,36vw auto,28vw auto;background-position:center,center,left 0 center,right 0 bottom 10%;opacity:.2}
+ .memories:before{background-size:cover,cover,28vw auto,30vw auto;background-position:center,center,left 0 bottom 8%,right 0 top 12%;opacity:.18}
+ .promise:before{background-size:cover,cover,cover,28vw auto;background-position:center,center,center,right 0 center;opacity:.2}
+ .closing:before{background-size:cover,cover,cover,28vw auto,30vw auto;background-position:center,center,center,left 0 top 12%,right 0 bottom 8%;opacity:.25}
+ .memory:nth-child(n){transform:none}
+}
+
 </style>
 </head>
 <body>
