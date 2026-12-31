@@ -154,26 +154,25 @@ function resize(){dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=inne
 function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.a+=Math.sin(Date.now()*p.s)*.0015;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(238,220,181,'+Math.max(.08,Math.min(.8,p.a))+')';ctx.fill()}requestAnimationFrame(draw)}
 addEventListener('resize',resize);resize();draw();
 document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('note').classList.add('show');document.getElementById('reveal').textContent='Always remember this ❤️';document.getElementById('reveal').disabled=true});
-const loader=document.getElementById('loader'),copy=document.getElementById('loader-copy'),error=document.getElementById('load-error'),retry=document.getElementById('retry');
+const loader=document.getElementById('loader'),copy=document.getElementById('loader-copy');
 const photos=[...document.querySelectorAll('.gallery img')];
 async function loadMemories(){
-  error.style.display='none';retry.style.display='none';copy.textContent='Getting the memories ready…';
-  try{
-    await Promise.all(photos.map(img=>new Promise((resolve,reject)=>{
-      if(img.complete&&img.naturalWidth>0){resolve();return}
-      img.onload=()=>resolve();img.onerror=()=>reject(new Error('Photo failed')); 
-    })));
-    await Promise.all(photos.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()));
-    copy.textContent='All the memories are ready.';
-    document.body.classList.add('ready');
-    setTimeout(()=>loader.classList.add('done'),350);
-  }catch(e){
-    copy.textContent='We’re having trouble loading the photos.';
-    error.style.display='block';retry.style.display='inline-block';
-  }
+  copy.textContent='Getting the memories ready…';
+  const results=await Promise.all(photos.map(img=>new Promise(resolve=>{
+    if(img.complete){resolve(img.naturalWidth>0);return}
+    let settled=false;
+    const finish=ok=>{if(settled)return;settled=true;clearTimeout(timer);resolve(ok)};
+    const timer=setTimeout(()=>finish(false),7000);
+    img.addEventListener('load',()=>finish(true),{once:true});
+    img.addEventListener('error',()=>finish(false),{once:true});
+  })));
+  photos.forEach((img,i)=>{
+    if(!results[i]){const figure=img.closest('figure');if(figure)figure.style.display='none';}
+  });
+  copy.textContent=results.every(Boolean)?'All the memories are ready.':'The message is ready.';
+  document.body.classList.add('ready');
+  setTimeout(()=>loader.classList.add('done'),500);
 }
-retry.addEventListener('click',()=>{photos.forEach(img=>{const src=img.getAttribute('src');img.src='';img.src=src});loadMemories()});
-loadMemories();
-</script>
+loadMemories();</script>
 </body>
 </html>
